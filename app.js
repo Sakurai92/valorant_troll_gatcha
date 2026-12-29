@@ -170,31 +170,31 @@
     const W = 1200, H = 630, c = document.createElement("canvas");
     c.width = W; c.height = H; const g = c.getContext("2d");
     const grad = g.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, "#241a4a"); grad.addColorStop(1, "#14111f");
+    grad.addColorStop(0, "#1c1c1e"); grad.addColorStop(1, "#000000");
     g.fillStyle = grad; g.fillRect(0, 0, W, H);
-    g.textAlign = "center"; g.fillStyle = "#ffd23f"; g.font = "900 44px sans-serif";
+    g.textAlign = "center"; g.fillStyle = "#ffffff"; g.font = "700 44px sans-serif";
     g.fillText("CHAOS DRAFT 抽選結果", W / 2, 80);
     const cw = 210, gap = 15, x0 = (W - (cw * 5 + gap * 4)) / 2;
     r.players.forEach((p, i) => {
       const x = x0 + i * (cw + gap), y = 130, role = ROLES[p.agent.role];
-      g.fillStyle = "#1e1a2e"; roundRect(g, x, y, cw, 420, 16); g.fill();
-      g.strokeStyle = p.troll && r.mode !== "wolf" && ["SSR","UR"].includes(p.troll.rarity) ? "#ffd23f" : "#352f4d"; g.lineWidth = 2; g.stroke();
+      g.fillStyle = "#1c1c1e"; roundRect(g, x, y, cw, 420, 16); g.fill();
+      g.strokeStyle = p.troll && r.mode !== "wolf" && ["SSR","UR"].includes(p.troll.rarity) ? "#ff9f0a" : "#38383a"; g.lineWidth = 2; g.stroke();
       g.fillStyle = role.color; g.beginPath(); g.arc(x + cw / 2, y + 70, 46, 0, Math.PI * 2); g.fill();
       if (icons[i]) {
         g.save(); g.beginPath(); g.arc(x + cw / 2, y + 70, 46, 0, Math.PI * 2); g.clip();
         g.drawImage(icons[i], x + cw / 2 - 46, y + 24, 92, 92); g.restore();
       } else {
-        g.fillStyle = "#14111f"; g.font = "900 40px sans-serif"; g.fillText([...p.agent.name][0], x + cw / 2, y + 84);
+        g.fillStyle = "#000000"; g.font = "900 40px sans-serif"; g.fillText([...p.agent.name][0], x + cw / 2, y + 84);
       }
-      g.fillStyle = "#9c96b8"; g.font = "16px sans-serif"; g.fillText(p.name, x + cw / 2, y + 150);
-      g.fillStyle = "#ece9f7"; g.font = "900 24px sans-serif"; g.fillText(p.agent.name, x + cw / 2, y + 185);
-      g.fillStyle = "#9c96b8"; g.font = "13px sans-serif"; g.fillText(role.label, x + cw / 2, y + 208);
+      g.fillStyle = "rgba(235,235,245,0.6)"; g.font = "16px sans-serif"; g.fillText(p.name, x + cw / 2, y + 150);
+      g.fillStyle = "#ffffff"; g.font = "700 24px sans-serif"; g.fillText(p.agent.name, x + cw / 2, y + 185);
+      g.fillStyle = "rgba(235,235,245,0.6)"; g.font = "13px sans-serif"; g.fillText(role.label, x + cw / 2, y + 208);
       let label, text;
       if (r.mode === "wolf") { label = ""; text = "？？？"; }
       else if (p.troll) { label = `${p.troll.rarity}・${catName(p.troll)}`; text = p.troll.text; }
       else { label = ""; text = p.exempt ? "免除" : "縛りなし"; }
-      if (label) { g.fillStyle = "#ffd23f"; g.font = "bold 14px sans-serif"; g.fillText(`【${label}】`, x + cw / 2, y + 260); }
-      g.fillStyle = "#ece9f7"; g.font = "bold 18px sans-serif";
+      if (label) { g.fillStyle = "#0a84ff"; g.font = "bold 14px sans-serif"; g.fillText(`【${label}】`, x + cw / 2, y + 260); }
+      g.fillStyle = "#ffffff"; g.font = "bold 18px sans-serif";
       wrap(g, text, cw - 30).forEach((line, k) => g.fillText(line, x + cw / 2, y + 295 + k * 26));
     });
     let blob = null;
